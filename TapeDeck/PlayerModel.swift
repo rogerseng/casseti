@@ -402,7 +402,7 @@ final class PlayerModel: ObservableObject {
                     try await player.prepareToPlay()
                 }
             } catch {
-                errorMessage = await explain(error, doing: "That tape would not play.")
+                await report(error, doing: "That tape would not play.")
             }
         }
     }
@@ -559,7 +559,7 @@ final class PlayerModel: ObservableObject {
                     try await player.play()
                 }
             } catch {
-                errorMessage = await explain(error, doing: "The tape would not play.")
+                await report(error, doing: "The tape would not play.")
             }
         }
     }
@@ -721,6 +721,9 @@ final class PlayerModel: ObservableObject {
                 }
             } catch is CancellationError {
                 // Replaced by another run; that one looks after the speed.
+            } catch let error where Self.wasSuperseded(error) {
+                // Another queue went in while this one was starting; that
+                // one carries on.
             } catch {
                 promised = nil
                 errorMessage = await explain(error, doing: "The tape would not play.")
@@ -895,7 +898,7 @@ final class PlayerModel: ObservableObject {
                 if resume { try await player.play() }
             } catch {
                 if !Task.isCancelled {
-                    errorMessage = await explain(error, doing: "The tape would not play.")
+                    await report(error, doing: "The tape would not play.")
                 }
             }
             guard !Task.isCancelled else { return }
@@ -938,6 +941,20 @@ final class PlayerModel: ObservableObject {
     /// A message for something that went wrong, in plain words. The usual
     /// cause of music not playing is no Apple Music subscription, so that is
     /// checked first and said outright.
+    /// Apple Music gives up on a queue that is still getting ready when
+    /// another one is put in its place ("Queue was interrupted by another
+    /// queue"). The newer queue plays, so this is not worth a message.
+    static func wasSuperseded(_ error: Error) -> Bool {
+        let error = error as NSError
+        return error.domain == "MPMusicPlayerControllerErrorDomain" && error.code == 2
+    }
+
+    /// Shows what went wrong, unless the music simply moved on to a newer queue.
+    private func report(_ error: Error, doing what: String) async {
+        guard !Self.wasSuperseded(error) else { return }
+        errorMessage = await explain(error, doing: what)
+    }
+
     func explain(_ error: Error, doing what: String) async -> String {
         if let subscription = try? await MusicSubscription.current, !subscription.canPlayCatalogContent {
             return "\(what) Casseti plays music from Apple Music, and this Apple Account has no active Apple Music subscription. Music you have bought or added to your library may still play."
@@ -957,6 +974,7 @@ final class PlayerModel: ObservableObject {
         Task {
             do {
                 try await operation()
+            } catch let error where Self.wasSuperseded(error) {
             } catch {
                 self.errorMessage = error.localizedDescription
             }
