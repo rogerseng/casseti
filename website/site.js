@@ -48,3 +48,34 @@ document.querySelectorAll('video').forEach((clip) => {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) go(); });
   document.addEventListener('touchstart', go, { once: true, passive: true });
 });
+
+// The gallery: arrows step through it, dots show where you are.
+document.querySelectorAll('.gallery-box').forEach((box) => {
+  const strip = box.querySelector('.gallery');
+  const shots = [...strip.querySelectorAll('.shot')];
+  const prev = box.querySelector('.gal-btn.prev');
+  const next = box.querySelector('.gal-btn.next');
+  const dots = box.querySelector('.gal-dots');
+  shots.forEach(() => dots.appendChild(document.createElement('i')));
+  const step = () => (shots[1] ? shots[1].offsetLeft - shots[0].offsetLeft : 260);
+  const update = () => {
+    const max = strip.scrollWidth - strip.clientWidth;
+    const at = strip.scrollLeft;
+    prev.hidden = at < 10;
+    next.hidden = at > max - 10;
+    box.classList.toggle('at-end', at > max - 10);
+    if (at > 10) box.classList.add('moved');
+    const index = at > max - 10 ? shots.length - 1 : Math.round(at / step());
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i === Math.min(index, shots.length - 1)));
+  };
+  const go = (dir) => {
+    const max = strip.scrollWidth - strip.clientWidth;
+    const target = Math.max(0, Math.min(max, strip.scrollLeft + dir * step() * 2));
+    strip.scrollTo({ left: target, behavior: still ? 'auto' : 'smooth' });
+  };
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  strip.addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update);
+  update();
+});

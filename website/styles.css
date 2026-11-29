@@ -264,3 +264,24 @@ p.intro.center { text-align: center; margin: -18px auto 40px; font-size: 18px; l
 .get p.sub { font: 16px/1.4 inherit; font-family: inherit; color: var(--muted); margin-top: -8px; }
 .gallery figcaption { line-height: 1.35; }
 @media (max-width: 760px) { p.intro.center { font-size: 17px; margin-top: -12px; } }
+
+/* The gallery: arrows, a fade at the edge and dots, so it is plain there is more */
+.gallery-box { position: relative; }
+.gallery-box::after { content: ""; position: absolute; top: 0; right: -22px; width: 70px; height: calc(100% - 70px); pointer-events: none; background: linear-gradient(to right, transparent, var(--indigo)); transition: opacity .3s; }
+.gallery-box.at-end::after { opacity: 0; }
+.gal-btn { position: absolute; top: 170px; z-index: 2; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--orange); color: var(--night); font: 700 34px/1 sans-serif; padding: 0 0 4px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.35); transition: transform .2s, opacity .2s; }
+.gal-btn:hover { transform: scale(1.08); background: #fff; }
+.gal-btn.prev { left: -8px; }
+.gal-btn.next { right: -8px; }
+.gal-btn[hidden] { display: block; opacity: 0; pointer-events: none; }
+.gal-dots { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+.gal-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--violet); transition: background .2s, width .2s; }
+.gal-dots i.on { background: var(--orange); width: 22px; border-radius: 4px; }
+.gal-hint { display: none; text-align: center; margin: 12px 0 0; font: 15px/1 "Righteous", sans-serif; color: var(--orange); letter-spacing: .5px; }
+.hero .shot img { max-width: 330px; }
+@media (max-width: 760px) {
+  .gal-btn { display: none !important; }
+  .gal-hint { display: block; }
+  .gallery-box.moved .gal-hint { opacity: 0; transition: opacity .4s; }
+  .hero .shot img { max-width: 260px; }
+}

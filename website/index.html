@@ -29,7 +29,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Casseti","operatingSystem":"iOS","applicationCategory":"MusicApplication","description":"Casseti turns your albums and playlists into cassettes. Two sides, real reels, keys that clunk. Designed for iPhone Duo and iPhone.","url":"https://casseti.com/","image":"https://casseti.com/images/share.png","offers":{"@type":"Offer","price":"4.99","priceCurrency":"USD"},"author":{"@type":"Person","name":"Roger Seng","url":"https://rogerseng.me"},"publisher":{"@type":"Organization","name":"Roger Seng Studios","url":"https://rogersengstudios.com"}}
 </script>
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 <div class="stripes thin" aria-hidden="true"></div>
@@ -55,9 +55,7 @@
       <span class="made-for">Designed for iPhone Duo and iPhone</span>
     </div>
     <figure class="shot float">
-      <video autoplay muted loop playsinline preload="metadata" poster="images/duo-tape-80s.webp" width="846" height="1231" aria-label="Casseti on the cover screen of a folding iPhone in its retro 80s colours: a cassette with a marker-pen label behind a glowing window, a volume fader, and a column of keys with play pressed in and lit.">
-        <source src="images/deck.mp4" type="video/mp4">
-      </video>
+      <img src="images/deck.webp" alt="Casseti on the cover screen of a folding iPhone in its retro 80s colours: a cassette with a marker-pen label behind a glowing window, a volume fader, and a column of keys with play pressed in and lit." width="560" height="814" fetchpriority="high">
     </figure>
   </main>
 </div>
@@ -86,7 +84,10 @@
   <div class="wrap">
     <h2 class="center">Designed for iPhone Duo</h2>
     <p class="intro center">Closed, the whole cover screen is the player. Open it upright and it becomes a tape recorder with a speaker grille and a row of chunky keys. Turn it sideways and your library sits beside the deck. On every other iPhone, choose a big tape with the keys down the side, or the tape recorder.</p>
-    <div class="gallery" tabindex="0" aria-label="Pictures of Casseti. Scroll sideways for more.">
+    <div class="gallery-box">
+      <button class="gal-btn prev" type="button" aria-label="Previous pictures" hidden>&#8249;</button>
+      <button class="gal-btn next" type="button" aria-label="More pictures">&#8250;</button>
+      <div class="gallery" tabindex="0" aria-label="Pictures of Casseti. Scroll sideways for more.">
       <figure class="shot"><img src="images/duo-tape-80s.webp" alt="The tape deck on the cover screen of a folding iPhone, in retro 80s purple and pink." width="846" height="1231" loading="lazy"><figcaption>iPhone Duo, closed</figcaption></figure>
       <figure class="shot"><img src="images/duo-upright.webp" alt="Casseti on an open folding iPhone held upright: a tape recorder with a speaker grille, a cassette behind a tinted door, and six keys along the foot." width="1100" height="1564" loading="lazy"><figcaption>Open, it becomes a tape recorder</figcaption></figure>
       <figure class="shot"><img src="images/iphone-side.webp" alt="Casseti on an iPhone with the tape standing on end and a column of keys down the right side." width="700" height="1521" loading="lazy"><figcaption>iPhone: keys on the side</figcaption></figure>
@@ -95,6 +96,9 @@
       <figure class="shot"><img src="images/duo-tape-black.webp" alt="The tape deck in black smoked plastic with an orange play key." width="846" height="1231" loading="lazy"><figcaption>Black. Pick from four colours, and the whole app follows.</figcaption></figure>
       <figure class="shot"><img src="images/duo-tape-yellow.webp" alt="The tape deck in yellow." width="846" height="1231" loading="lazy"><figcaption>Yellow</figcaption></figure>
       <figure class="shot"><img src="images/duo-tape-blue.webp" alt="The tape deck in blue with a silver side and a red play key." width="846" height="1231" loading="lazy"><figcaption>Blue</figcaption></figure>
+    </div>
+      <div class="gal-dots" aria-hidden="true"></div>
+      <p class="gal-hint" aria-hidden="true">Swipe for more &rarr;</p>
     </div>
   </div>
 </section>
@@ -133,6 +137,6 @@
     <p class="legal">Casseti plays music from Apple Music and needs an Apple Music subscription. Apple, Apple Music, iPhone and App Store are trademarks of Apple Inc. Spotify is a trademark of Spotify AB. Casseti is not made by or affiliated with Apple or Spotify.</p>
   </div>
 </footer>
-<script src="site.js?v=7" defer></script>
+<script src="site.js?v=9" defer></script>
 </body>
 </html>
