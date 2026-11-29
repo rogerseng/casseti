@@ -6,59 +6,80 @@ Paste these into App Store Connect. Character limits are Apple's.
 
 | Field | Value |
 | --- | --- |
-| Name (30) | Casseti |
-| Subtitle (30) | A tape deck for your music |
+| Name (30) | Casseti: Cassette Tape Player |
+| Subtitle (30) | Retro 80s Deck for Your Music |
 | Primary category | Music |
 | Secondary category | Entertainment |
 | Price | $4.99 (USD), one-time purchase |
 | Copyright | 2026 ROGER SENG STUDIOS LLC |
 
-The subtitle avoids the words "Apple Music" on purpose. Apple asks developers not to put its trademarks in an app's name or subtitle. The description may say the app works with Apple Music.
+The name and subtitle carry the words people search for (cassette, tape, player, retro, 80s, deck, music), because App Store search reads only the name, subtitle and keywords, not the description. The home screen still says Casseti. The subtitle avoids the words "Apple Music" on purpose. Apple asks developers not to put its trademarks in an app's name or subtitle. The description may say the app works with Apple Music.
 
 ## Promotional text (170)
 
-Your albums and playlists, on tape. Two sides, real reels, keys that clunk. Flip the tape when side A runs out.
+New: your tape stays in the deck. Open Casseti again and the album you were playing is back, paused right where you left it.
+
+Promotional text can be changed at any time without a new version, so use it for news.
 
 ## Description (4000)
 
-Casseti turns your music into cassettes.
+Casseti is a retro cassette tape player for your Apple Music. Every album and playlist becomes a tape with a side A and a side B. Drop it in, press play, and watch the reels turn.
 
-Browse your library by playlist, artist, album or song, or search all of Apple Music. Whatever you pick becomes a tape with two sides. Drop it in, press play, and watch the reels turn. When side A runs out the play key pops up and the music stops. Flip the tape to carry on.
+Browse your library by playlist, artist, album or song, or search all of Apple Music. When side A runs out the play key pops up and the music stops. Flip the tape to carry on.
 
 MADE FOR LISTENING, NOT SKIPPING
-A tape has no queue to fiddle with and no feed to scroll. Changing the song takes a little effort, on purpose, so you stay with the one you are on. Casseti is for hearing an album all the way through, and for keeping your mind on the music.
+A tape has no queue to fiddle with and no feed to scroll. Changing the song takes a little effort, on purpose, so you stay with the one you are on. Casseti is for hearing an album all the way through, for focus, and for keeping your mind on the music.
 
-A REAL DECK
+A REAL TAPE DECK
 • Play and stop are a pair of keys. Press one in and the other pops out.
 • Tap fast forward or rewind to skip a song. Hold to wind the tape, reels spinning, until you let go.
 • The reels show how much of the side is left, not just the current song.
 • A volume fader with level lights, right on the player.
 • The tape runs up to speed when you press play and slows to a stop when you press stop.
 • Key clunks, the door, tape hiss and the whir of the motor. Turn them off if you prefer quiet.
-• Haptics for every key, the door and the fader.
+• Haptics for every key, the door and the fader, and an optional tap on every beat.
+• Your tape stays in the deck. Come back later and it is paused right where you left it.
 
 YOUR TAPES
 • Every tape is labelled in marker pen. Albums wear a label in the colours of their cover art.
 • Open an album or playlist to see its songs, and start the tape at any one of them.
+• Lean on a reel too long and the deck eats your tape. Wind it back in and carry on.
 
 DESIGNED FOR IPHONE DUO AND IPHONE
 • On iPhone Duo, closed, the whole cover screen is the player.
-• Open, your tape shelf is on one side and the tape on the other. Choose one and close the phone to start it playing.
+• Open it upright and it becomes a tape recorder, with a speaker grille, the tape behind a tinted door, and a row of chunky keys.
+• Open it sideways and your tape shelf sits beside the deck. Choose a tape and close the phone to start it playing.
 • On every other iPhone, choose a big tape with the keys down the side, or the tape recorder.
 
 MORE
 • Retro 80s, black, yellow or blue. The colours carry through the whole app.
 • A hands-on tour teaches the keys by having you press them.
-• Open an iPhone Duo and the player becomes a tape recorder, with a speaker grille, the tape behind a tinted door, and a row of chunky keys.
 • Your settings sync with iCloud.
+• One purchase. No subscription to Casseti, no adverts, no tracking.
 
 Casseti plays music from Apple Music. An Apple Music subscription is required.
 
+## What's new in 1.1 (4000)
+
+Your tape stays in the deck
+Open Casseti again and the tape you were playing is back, paused right where you left it.
+
+A bigger tape on iPhone
+With the keys on the side, the tape now fills the screen from top to bottom. The volume fader sits at the top of the panel, and the keys are bigger and right under your thumb.
+
+Keys that stay put on iPhone Duo
+The keys sit in exactly the same spot whether the phone is closed or open.
+
+Fixes
+No more "That tape would not play" message when you change tapes quickly.
+
+Enjoying Casseti? A rating or review on the App Store helps more people find it.
+
 ## Keywords (100)
 
-cassette,retro,player,vintage,80s,album,reels,analog,hifi,boombox,nostalgia,lofi,stereo,playlist
+mixtape,vintage,album,playlist,analog,lofi,boombox,nostalgia,stereo,reel,classic,recorder,aesthetic
 
-No other company's names are in the keywords. Words already in the name and subtitle (tape, deck, music) are left out because Apple indexes those anyway.
+No other company's names are in the keywords. Words already in the name and subtitle are left out, as Apple counts those anyway, and singular forms are used because Apple matches plurals.
 
 ## URLs you must supply
 
