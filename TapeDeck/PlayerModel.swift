@@ -134,6 +134,8 @@ final class PlayerModel: ObservableObject {
     private var swapping = false
     private var lastKeyPress = Date.distantPast
     private var lastEntryID: String?
+    /// When the tape in the deck and its place on it were last written down.
+    private var lastRemembered = Date.distantPast
 
     init() {
         let stored = UserDefaults.standard.object(forKey: "soundEffectsOn") as? Bool
@@ -144,6 +146,8 @@ final class PlayerModel: ObservableObject {
         cloud.onRemoteChange = { [weak self] in self?.syncWithCloud() }
         cloud.start()
         syncWithCloud()
+        // The tape left in the deck last time goes back in, paused where it was.
+        Task { [weak self] in await self?.restoreDeck() }
 
         Task { [weak self] in
             while !Task.isCancelled {
@@ -327,14 +331,17 @@ final class PlayerModel: ObservableObject {
     /// `autoPlay` it then presses play; without, it waits for the play key or
     /// for the phone to be closed. With `startingAt`, the tape is wound on to
     /// that track first, on whichever side it is recorded.
-    func insert(_ tape: Tape, autoPlay: Bool = true, startingAt trackID: MusicItemID? = nil) {
+    /// With `resuming`, the tape goes back in quietly at a place it was left,
+    /// paused there, as when the app is opened again.
+    func insert(_ tape: Tape, autoPlay: Bool = true, startingAt trackID: MusicItemID? = nil,
+                resuming spot: DeckMemory.Spot? = nil) {
         guard !swapping else { return }
         swapping = true
         lastKeyPress = Date()
         resetTransport()
         // A song tapped in a list should simply start, so its tape goes in
         // without the door, its sounds and their waits.
-        let quick = trackID != nil && autoPlay
+        let quick = (trackID != nil && autoPlay) || spot != nil
         Task {
             defer { swapping = false }
             if hasTape, quick {
@@ -362,11 +369,18 @@ final class PlayerModel: ObservableObject {
                         }
                     }
                 }
+                if let spot, loaded.indices.contains(spot.side),
+                   loaded[spot.side].entries.indices.contains(spot.track) {
+                    first = spot.side
+                    startIndex = spot.track
+                }
+                let startTime = spot?.time ?? 0
                 sides = loaded
                 sideIndex = first
                 sideEnded = false
                 let side = loaded[first]
-                progress = side.duration > 0 ? side.start(of: startIndex) / side.duration : 0
+                progress = side.duration > 0
+                    ? min((side.start(of: startIndex) + startTime) / side.duration, 1) : 0
                 trackIndex = startIndex
                 currentTape = tape
                 tapeTitle = tape.title
@@ -390,19 +404,29 @@ final class PlayerModel: ObservableObject {
                     }
                 }
                 withAnimation(.spring(response: 0.55, dampingFraction: 0.75)) { hasTape = true }
-                events.send(.inserted)
+                if spot == nil { events.send(.inserted) }
                 if autoPlay {
                     if !quick {
                         await pause(seconds: 0.55)
                         pressFeedback()
                     }
                     try await player.play()
+                } else if let spot {
+                    try await player.prepareToPlay()
+                    if spot.time > 1 {
+                        player.playbackTime = spot.time
+                        elapsed = spot.time
+                    }
                 } else {
                     waitingForLid = true
                     try await player.prepareToPlay()
                 }
             } catch {
-                await report(error, doing: "That tape would not play.")
+                // A tape coming back on its own that cannot be had (no
+                // connection, say) is no reason to greet anyone with an error.
+                if spot == nil {
+                    await report(error, doing: "That tape would not play.")
+                }
             }
         }
     }
@@ -476,6 +500,7 @@ final class PlayerModel: ObservableObject {
     }
 
     private func eject() {
+        DeckMemory.forget()
         resetTransport()
         sounds.play(.eject)
         Haptics.door()
@@ -1143,7 +1168,29 @@ final class PlayerModel: ObservableObject {
             }
         }
 
+        rememberDeck()
         syncLockScreen()
+    }
+
+    /// Writes down the tape in the deck and where it has got to, every few
+    /// seconds, so it is still there if the system closes the app.
+    private func rememberDeck() {
+        guard Date().timeIntervalSince(lastRemembered) > 5, !swapping, !winding,
+              let tape = currentTape else { return }
+        lastRemembered = Date()
+        DeckMemory(tape: tape, at: .init(side: sideIndex, track: trackIndex, time: elapsed))?.save()
+    }
+
+    /// Puts back the tape that was in the deck when the app was last closed.
+    private func restoreDeck() async {
+        // Give a demo tape, or a tape chosen at once, the chance to go in first.
+        try? await Task.sleep(nanoseconds: 300_000_000)
+        #if DEBUG
+        if demo { return }
+        #endif
+        guard MusicAuthorization.currentStatus == .authorized, !hasTape, !swapping,
+              let memory = DeckMemory.load(), let tape = memory.tape else { return }
+        insert(tape, autoPlay: false, resuming: memory.spot)
     }
 
     /// Keeps the hiss going with the music behind the lock screen, and lets it
