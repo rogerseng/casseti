@@ -938,9 +938,6 @@ final class PlayerModel: ObservableObject {
         }
     }
 
-    /// A message for something that went wrong, in plain words. The usual
-    /// cause of music not playing is no Apple Music subscription, so that is
-    /// checked first and said outright.
     /// Apple Music gives up on a queue that is still getting ready when
     /// another one is put in its place ("Queue was interrupted by another
     /// queue"). The newer queue plays, so this is not worth a message.
@@ -955,6 +952,9 @@ final class PlayerModel: ObservableObject {
         errorMessage = await explain(error, doing: what)
     }
 
+    /// A message for something that went wrong, in plain words. The usual
+    /// cause of music not playing is no Apple Music subscription, so that is
+    /// checked first and said outright.
     func explain(_ error: Error, doing what: String) async -> String {
         if let subscription = try? await MusicSubscription.current, !subscription.canPlayCatalogContent {
             return "\(what) Casseti plays music from Apple Music, and this Apple Account has no active Apple Music subscription. Music you have bought or added to your library may still play."
