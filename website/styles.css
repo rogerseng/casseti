@@ -260,3 +260,7 @@ summary { padding: 18px 34px 18px 0; }
   .gallery .shot { flex-basis: 64%; }
   .gallery .shot img { height: 340px; max-width: 100%; }
 }
+p.intro.center { text-align: center; margin: -18px auto 40px; font-size: 18px; line-height: 1.55; max-width: 36em; color: var(--text); }
+.get p.sub { font: 16px/1.4 inherit; font-family: inherit; color: var(--muted); margin-top: -8px; }
+.gallery figcaption { line-height: 1.35; }
+@media (max-width: 760px) { p.intro.center { font-size: 17px; margin-top: -12px; } }
