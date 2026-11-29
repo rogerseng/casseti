@@ -221,3 +221,8 @@ footer.site .legal { flex-basis: 100%; margin: 4px 0 0; }
   .brand { font-size: 21px; gap: 8px; }
   .brand img { width: 32px; height: 32px; }
 }
+
+.footer-badge { margin: 14px 0 0; }
+.footer-badge .store-badge img { height: 40px; }
+.get { margin-top: 34px; text-align: center; }
+.get p { margin: 0 0 14px; font: 20px/1.3 "Righteous", sans-serif; color: #fff; }
